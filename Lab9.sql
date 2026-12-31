@@ -13,10 +13,10 @@ CREATE TABLE category(
 
 CREATE TABLE product(
 
-    productID INT PRIMARY KEY AUTO_INCREMENT, -- no size
+    productID INT PRIMARY KEY AUTO_INCREMENT, 
     name VARCHAR(20) NOT NULL CHECK ( CHAR_LENGTH(name)>3 ),
-    price DOUBLE NOT NULL CHECK ( price>0 ), -- decimal or double
-    categoryID INT NOT NULL, -- it is primary in other table should i write not null?
+    price DOUBLE NOT NULL CHECK ( price>0 ), 
+    categoryID INT NOT NULL, 
     FOREIGN KEY (categoryID) REFERENCES category (categoryID)
 
 
@@ -26,7 +26,7 @@ CREATE TABLE product(
 CREATE TABLE merchant(
     merchantID INT PRIMARY KEY AUTO_INCREMENT,
     merchantName VARCHAR(20) NOT NULL UNIQUE CHECK ( CHAR_LENGTH(merchantName) > 3 ),
-    totalProductsSold INT NOT NULL DEFAULT 0 CHECK ( totalProductsSold >=0 ) -- نتأكد انه يساوي صفر واذا ما ادخل شي يكون 0
+    totalProductsSold INT NOT NULL DEFAULT 0 CHECK ( totalProductsSold >=0 ) 
 
 );
 
