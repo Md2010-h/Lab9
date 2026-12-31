@@ -15,7 +15,7 @@ CREATE TABLE product(
 
     productID INT PRIMARY KEY AUTO_INCREMENT, 
     name VARCHAR(20) NOT NULL CHECK ( CHAR_LENGTH(name)>3 ),
-    price DOUBLE NOT NULL CHECK ( price>0 ), 
+    price DECIMAL(10,2) NOT NULL CHECK ( price>0 ), 
     categoryID INT NOT NULL, 
     FOREIGN KEY (categoryID) REFERENCES category (categoryID)
 
